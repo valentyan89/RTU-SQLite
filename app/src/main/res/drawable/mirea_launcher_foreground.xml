@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Пропорциональные отступы удерживают герб внутри маски иконки при любом размере. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="30.7%"
+    android:insetRight="30.7%"
+    android:insetTop="28.7%"
+    android:insetBottom="28.7%">
+    <bitmap android:gravity="fill" android:src="@drawable/mirea_emblem" />
+</inset>
