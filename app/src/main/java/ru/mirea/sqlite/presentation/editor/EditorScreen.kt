@@ -81,7 +81,7 @@ internal fun EditorScreen(
                 null -> ResultMessage("Здесь появится результат запроса.")
                 SqlResult.Done -> ResultMessage("Команда выполнена.")
                 is SqlResult.Error -> ResultMessage(result.message, isError = true)
-                is SqlResult.Rows -> SqlPanel(Modifier.weight(1f).fillMaxWidth()) {
+                is SqlResult.Rows -> SqlPanel(Modifier.fillMaxWidth()) {
                     ResultTable(result, Modifier.padding(12.dp))
                 }
             }

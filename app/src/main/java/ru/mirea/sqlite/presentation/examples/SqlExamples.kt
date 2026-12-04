@@ -10,6 +10,7 @@ data class SqlExample(val title: String, val sql: String)
  */
 val examples = listOf(
     SqlExample("Изделия", "SELECT id_product, serial_number, model, status_product\nFROM product\nORDER BY id_product;"),
+    SqlExample("Список таблиц", "SELECT name\nFROM sqlite_master\nWHERE type = 'table' AND name NOT GLOB 'sqlite_*'\nORDER BY name;"),
     SqlExample("Подсчёт по статусу", "SELECT COUNT(*) AS total\nFROM product\nWHERE status_product = 'Ready';"),
     SqlExample("Подсчёт по статусу и заявке", "SELECT COUNT(*) AS total\nFROM product\nWHERE status_product = 'Ready' AND id_request = 10;"),
     SqlExample("Смена статуса изделия", "UPDATE product\nSET status_product = 'Tested'\nWHERE id_product = 19 AND serial_number = 'SN-9070-001';"),
