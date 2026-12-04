@@ -1,0 +1,30 @@
+# Gradle, Kotlin и результаты сборки
+.gradle/
+.kotlin/
+build/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Локальные настройки Android Studio и SDK
+/.idea/
+*.iml
+local.properties
+/captures/
+
+# Ключи подписи и локальные секреты
+*.jks
+*.keystore
+*.p12
+keystore.properties
+key.properties
+secrets.properties
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Временные файлы ОС
+.DS_Store
+Thumbs.db
