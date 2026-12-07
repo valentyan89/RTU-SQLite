@@ -17,9 +17,18 @@ internal class SqlRepositoryImpl @Inject constructor(
     /**
      * Выполняет SQL вне главного потока и преобразует ошибки SQLite в результат.
      */
-    override suspend fun execute(sql: String): SqlResult = withContext(Dispatchers.IO) {
+    override suspend fun execute(sql: String, arguments: List<String>): SqlResult = withContext(Dispatchers.IO) {
         try {
-            database.execute(sql)
+            database.execute(sql, arguments)
+        } catch (error: SQLException) {
+            SqlResult.Error(error.message ?: "Ошибка SQLite.")
+        }
+    }
+
+    /** Выполняет запрос к снимку данных, доступных выбранной роли. */
+    override suspend fun readConsole(sql: String, sources: List<String>): SqlResult = withContext(Dispatchers.IO) {
+        try {
+            database.readConsole(sql, sources)
         } catch (error: SQLException) {
             SqlResult.Error(error.message ?: "Ошибка SQLite.")
         }

@@ -1,61 +1,53 @@
 package ru.mirea.sqlite.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
-
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
+import androidx.compose.ui.graphics.Color
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+    primary = Color(0xFF075D63),
     onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    secondaryContainer = Color(0xFFD4ECEA),
+    onSecondaryContainer = Color(0xFF102E31),
+    tertiaryContainer = Color(0xFFF9E5BB),
+    onTertiaryContainer = Color(0xFF432D06),
+    background = Color(0xFFF4F8F7),
+    onBackground = Color(0xFF182824),
+    surface = Color(0xFFF4F8F7),
+    onSurface = Color(0xFF182824),
+    onSurfaceVariant = Color(0xFF455954),
+    surfaceContainerHigh = Color(0xFFE3EEEB),
+    outline = Color(0xFF687D77),
 )
 
-/**
- * Выбирает светлую или тёмную палитру и применяет типографику приложения.
- */
+private val DarkColorScheme = darkColorScheme(
+    primary = Color(0xFF82D9D5),
+    onPrimary = Color(0xFF003638),
+    secondaryContainer = Color(0xFF224548),
+    onSecondaryContainer = Color(0xFFD3EEEE),
+    tertiaryContainer = Color(0xFF533D16),
+    onTertiaryContainer = Color(0xFFFFDEA1),
+    background = Color(0xFF111C1C),
+    onBackground = Color(0xFFDEECE9),
+    surface = Color(0xFF111C1C),
+    onSurface = Color(0xFFDEECE9),
+    onSurfaceVariant = Color(0xFFBACDC7),
+    surfaceContainerHigh = Color(0xFF243431),
+    outline = Color(0xFF8FA69F),
+)
+
+/** Применяет светлую или тёмную палитру складского интерфейса. */
 @Composable
 fun SQLiteTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
         typography = Typography,
-        content = content
+        content = content,
     )
 }
